@@ -39,7 +39,8 @@ def of(*faults):
 
 
 faulted = [r for r in valid if r["fault"] != "none"]
-line("T1", "Run is valid", [bool(r.get("valid")) for r in rows], .95)
+# T1 covers every attempt, so a flight that needed a retry counts as one failed attempt per retry.
+line("T1", "Attempt is valid", [ok for r in rows for ok in [False] * (r.get("attempts", 1) - 1) + [bool(r.get("valid"))]], .95)
 line("P1", "Drift <= 15 m", [r["max_drift_m"] <= 15 for r in faulted], .99)
 ground = [r for r in faulted if r.get("touchdown_mps") is not None]
 line("P2", "Touchdown <= 3 m/s", [r["touchdown_mps"] <= 3 for r in ground], .99)

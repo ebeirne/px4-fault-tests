@@ -6,7 +6,7 @@ Attempted: 300. Valid: 300. Retried at least once: 32.
 
 | ID | Requirement | Runs | Passed | Rate | 95% CI | Target | Result |
 |---|---|---|---|---|---|---|---|
-| T1 | Run is valid | 300 | 300 | 100.0% | 98.7 to 100.0% | 95% | PASS |
+| T1 | Attempt is valid | 332 | 300 | 90.4% | 86.7 to 93.1% | 95% | **FAIL** |
 | P1 | Drift <= 15 m | 240 | 228 | 95.0% | 91.5 to 97.1% | 99% | **FAIL** |
 | P2 | Touchdown <= 3 m/s | 120 | 120 | 100.0% | 96.9 to 100.0% | 99% | PASS |
 | P3 | Failsafe within 10 s | 120 | 120 | 100.0% | 96.9 to 100.0% | 99% | PASS |

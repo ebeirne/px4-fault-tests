@@ -10,24 +10,28 @@ It ran 300 flights: 60 each with GPS lost, a wrong compass, a wrong barometer, a
 ## A fault only counts if the flight log proves it happened
 
 The first version used PX4's own command, `failure gps off`. In v1.17.0's built-in simulator (SIH) that command times
-out, returns an error, and changes nothing: the GPS keeps its full fix. A script that ignores the error would report
+out, returns an error, and changes nothing: the GPS keeps its full fix. PX4's v1.17.0 docs do warn that
+the simulator has to support these commands, and name only Gazebo Classic. A script that ignores the error would report
 "survived losing GPS" for a flight that never lost it.
 
 So this project breaks sensors through simulator parameters instead (`SIM_GPS_USED`, `SIM_MAG_OFFSET_X`,
 `SIM_BARO_OFF_P`), then checks each flight log for the effect. No proof in the log means the flight is thrown out, never
-passed. `docker/probe_failure_command.sh` shows the difference in under a minute.
+passed. `docker/probe_failure_command.sh` shows the difference.
 
-**PX4 has since improved this.** Its development version has a new failure-injection module, and its
+**PX4 has since improved this.** Version 1.18.0 (November 2026) has a new failure-injection module, and the development
 [docs](https://github.com/PX4/PX4-Autopilot/blob/main/docs/en/debug/failure_injection.md) list GPS, compass and
-barometer failures as working in SIH. Moving these tests to that version is the next step.
+barometer failures as working in SIH. That was read, not tested. Moving these tests to the new version is the next
+step.
 
 ## Results
 
-Six of eight requirements passed. The limits were written before the 300 flights and are this project's own, not PX4's.
+Five of eight requirements passed. Two failures are about the drone. One (T1) is about this test setup: 32 flights
+needed a second try. The limits are this project's own, not PX4's. They were written before the 300 flights, but this
+repo was published afterwards, so the commit history can't prove that.
 
 | | Requirement | Passed | Target | Result |
 |---|---|---|---|---|
-| T1 | The log proves the fault happened | 300 of 300 | 95% | pass |
+| T1 | A try gives a valid flight (in the air, and the log shows the fault) | 300 of 332 | 95% | **fail** |
 | P1 | Drifts 15 m or less after the fault | 228 of 240 | 99% | **fail** |
 | P2 | Touches down at 3 m/s or slower | 120 of 120 | 99% | pass |
 | P3 | Failsafe starts within 10 s (GPS, battery) | 120 of 120 | 99% | pass |
@@ -46,7 +50,8 @@ without knowing its position. It drifted 9.9 m in the middle case and 32.6 m in 
 - It's a simple simulator with no wind. Nothing here was tested on a real drone.
 - Every fault happens while hovering, not in fast flight or on a mission.
 - With 60 flights per fault, zero failures could still hide a true failure rate of about 6%.
-- Motor failures were left out, because in v1.17.0 the command doesn't reach the simulated motors.
+- Motor failures were left out. PX4 ignores that command unless `CA_FAILURE_MODE` is turned on, and these tests never
+  turned it on. So they say nothing about motors.
 
 [TEST_LOG.md](TEST_LOG.md) has the full record, including mistakes in the tests themselves.
 [REQUIREMENTS.md](REQUIREMENTS.md) has the exact rules.

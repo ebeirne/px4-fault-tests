@@ -29,3 +29,12 @@ are retried and counted.
 
 SIH is a simplified simulator with no wind in this setup. Passing here says nothing about real
 hardware. Motor failures are excluded because SIH does not act on them, as shown by the log check.
+
+## Corrections (December 30, 2026)
+
+The rules above are unchanged. Two notes about them:
+
+- T1 says "all attempted runs". The first report counted 300 flights and left out the 32 tries that were repeated.
+  Counted as written, T1 is 300 of 332 (90.4%), which fails its 95% limit. The report now counts it that way.
+- "SIH does not act on them" was the wrong conclusion about motor failures. PX4 v1.17.0 needs `CA_FAILURE_MODE`
+  turned on first, and it was off. Motor failures are untested here.

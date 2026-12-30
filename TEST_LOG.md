@@ -34,7 +34,8 @@ See `results/final.md`. The 20-flight pilot used a separate seed and is not incl
 |---|---|
 | P1, drift <= 15 m | **FAIL**, 228 of 240, 95.0% against 99% |
 | P4, no silent position error | **FAIL**, 231 of 240, 96.2% against 99% |
-| T1, P2, P3, P5, P6, P7 | PASS |
+| P2, P3, P5, P6, P7 | PASS |
+| T1 | FAIL, counted as written (see the December 30 note) |
 
 Failing flights: all 12 P1 failures and 8 of the 9 P4 failures are GPS loss. The ninth P4 failure is
 one barometer offset run (run 93).
@@ -71,7 +72,12 @@ This is not a claimed PX4 bug. PX4 deliberately lands without position data when
   With `SYS_FAILURE_EN` at 1, `gps off`, `gps stuck`, `mag off` and `baro off` each printed "Timeout
   waiting for ack" and returned exit code 1, and the GPS kept fix type 3 with 10 satellites.
   `battery off` returned 0 and worked. Setting `SIM_GPS_USED` to 0 dropped the fix to 0.
-- The finding is out of date for newer PX4. The main branch has a failure-injection module, and its docs
-  list these failures as working in SIH. That was read, not tested.
+- The finding is out of date for newer PX4. Version 1.18.0 has a failure-injection module, and the main
+  branch docs list these failures as working in SIH. That was read, not tested. The v1.17.0 docs already
+  warned that the simulator has to support failure commands.
+- Motor failure was removed for the wrong reason. PX4 v1.17.0 ignores it unless `CA_FAILURE_MODE` is on,
+  and it was never turned on here. Motors are untested, not unsupported.
+- T1 was scored on 300 flights, but its rule says all attempted runs. With the 32 repeated tries it is 300
+  of 332 (90.4%), a fail. The report was changed to count every try.
 - Five new flights, one per scenario, were flown with a new seed to confirm the pipeline still runs. All
   five were valid. They are not part of the results.
