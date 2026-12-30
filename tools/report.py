@@ -20,7 +20,7 @@ def wilson(k, n):
 
 
 L = ["# PX4 v1.17.0 fault-injection results", "", "Simulated flights only (SIH). Limits are this project's own test criteria.", "",
-     f"Attempted: {len(rows)}. Valid: {len(valid)}. Retried at least once: {sum(r.get('attempts', 1) > 1 for r in rows)}.", "",
+     f"Flights planned: {len(rows)}. Valid: {len(valid)}. Tries needed: {sum(r.get('attempts', 1) for r in rows)}.", "",
      "| ID | Requirement | Runs | Passed | Rate | 95% CI | Target | Result |", "|---|---|---|---|---|---|---|---|"]
 
 

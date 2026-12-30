@@ -2,7 +2,7 @@
 
 Simulated flights only (SIH). Limits are this project's own test criteria.
 
-Attempted: 300. Valid: 300. Retried at least once: 32.
+Flights planned: 300. Valid: 300. Tries needed: 332.
 
 | ID | Requirement | Runs | Passed | Rate | 95% CI | Target | Result |
 |---|---|---|---|---|---|---|---|
